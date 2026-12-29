@@ -100,7 +100,7 @@ ListView {
                     Rectangle {
                         implicitWidth: root.plugin.s(32)
                         implicitHeight: implicitWidth
-                        radius: width / 2
+                        radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(5))
                         color: group.isToday ? root.plugin.theme.mauve : (dayArea.containsMouse ? root.plugin.theme.surface1 : "transparent")
 
                         PluginText {

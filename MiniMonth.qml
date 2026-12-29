@@ -108,7 +108,7 @@ ColumnLayout {
                     anchors.centerIn: parent
                     width: Math.min(parent.width, parent.height) - root.plugin.s(1)
                     height: width
-                    radius: width / 2
+                    radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(5))
                     color: cell.isToday ? root.plugin.theme.mauve : (area.containsMouse || cell.chosen ? root.plugin.theme.surface1 : "transparent")
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }

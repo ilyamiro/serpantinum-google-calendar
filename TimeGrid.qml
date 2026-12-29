@@ -86,7 +86,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: root.plugin.s(30)
                     height: width
-                    radius: width / 2
+                    radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(5))
                     color: head.isToday ? root.plugin.theme.mauve : (headArea.containsMouse ? root.plugin.theme.surface1 : "transparent")
 
                     PluginText {

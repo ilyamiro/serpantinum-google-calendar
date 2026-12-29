@@ -152,7 +152,7 @@ Item {
                         y: root.plugin.s(3)
                         width: Math.max(height, number.implicitWidth + root.plugin.s(12))
                         height: root.plugin.s(23)
-                        radius: height / 2
+                        radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(5))
                         color: cell.isToday ? root.plugin.theme.mauve : (numberArea.containsMouse ? root.plugin.theme.surface2 : "transparent")
 
                         PluginText {
