@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import qs as Shell
 import qs.reusables
 import qs.sdk
 
@@ -71,10 +70,11 @@ PluginCard {
 
         RowLayout {
             Layout.fillWidth: true
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.plugin.s(6)
 
             DateField {
+                bounds: root.parent
                 Layout.fillWidth: true
                 Layout.preferredWidth: root.plugin.s(130)
                 raised: true
@@ -88,6 +88,7 @@ PluginCard {
             }
 
             DateField {
+                bounds: root.parent
                 Layout.fillWidth: true
                 Layout.preferredWidth: root.plugin.s(130)
                 visible: root.allDay
@@ -100,6 +101,7 @@ PluginCard {
             }
 
             TimeField {
+                boundsItem: root.parent
                 Layout.preferredWidth: root.plugin.s(104)
                 visible: !root.allDay
                 baseColor: root.plugin.theme.surface0
@@ -114,6 +116,7 @@ PluginCard {
             }
 
             TimeField {
+                boundsItem: root.parent
                 Layout.preferredWidth: root.plugin.s(104)
                 visible: !root.allDay
                 baseColor: root.plugin.theme.surface0
@@ -129,10 +132,11 @@ PluginCard {
 
         RowLayout {
             Layout.fillWidth: true
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.plugin.s(6)
 
             PluginDropdown {
+                boundsItem: root.parent
                 id: calendars
 
                 Layout.fillWidth: true
@@ -148,6 +152,7 @@ PluginCard {
             }
 
             Caption {
+                plugin: root.plugin
                 text: root.plugin.t("all_day", "All day")
             }
 
@@ -160,7 +165,7 @@ PluginCard {
 
         RowLayout {
             Layout.fillWidth: true
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.plugin.s(8)
 
             PluginButton {

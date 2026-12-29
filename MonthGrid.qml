@@ -1,5 +1,4 @@
 import QtQuick
-import qs as Shell
 import qs.reusables
 import qs.sdk
 import "Dates.js" as Dates
@@ -31,7 +30,7 @@ Item {
     function dayAt(point) {
         const column = Math.max(0, Math.min(6, Math.floor(point.x / cellWidth)));
         const row = Math.max(0, Math.min(weeks - 1, Math.floor((point.y - headHeight) / cellHeight)));
-        return first + row * 7 + (Shell.I18n.rtl ? 6 - column : column);
+        return first + row * 7 + (root.plugin.shell.rtl ? 6 - column : column);
     }
 
     onFirstChanged: main.want(first, first + weeks * 7 - 1)
@@ -62,7 +61,7 @@ Item {
         delegate: PluginText {
             required property int index
 
-            x: (Shell.I18n.rtl ? 6 - index : index) * root.cellWidth
+            x: (root.plugin.shell.rtl ? 6 - index : index) * root.cellWidth
             width: root.cellWidth
             height: root.headHeight
             text: Dates.dayName((root.main.firstDay + index) % 7, root.main.locale, Locale.ShortFormat)
@@ -101,7 +100,7 @@ Item {
                     readonly property bool own: Dates.month(day) === root.month
                     readonly property int hidden: week.items.filter(item => item.lane >= week.limit && item.first <= index && item.last >= index).length
 
-                    x: (Shell.I18n.rtl ? 6 - index : index) * root.cellWidth
+                    x: (root.plugin.shell.rtl ? 6 - index : index) * root.cellWidth
                     width: root.cellWidth
                     height: week.height
 
@@ -122,7 +121,7 @@ Item {
 
                     Rectangle {
                         visible: cell.index > 0
-                        x: Shell.I18n.rtl ? parent.width - 1 : 0
+                        x: root.plugin.shell.rtl ? parent.width - 1 : 0
                         width: 1
                         height: parent.height
                         color: root.main.line
@@ -139,7 +138,7 @@ Item {
                         onReleased: {
                             const start = Math.min(root.from, root.to);
                             const end = Math.max(root.from, root.to);
-                            const columns = [Math.max(0, start - week.start), Math.min(6, end - week.start)].map(index => Shell.I18n.rtl ? 6 - index : index).sort();
+                            const columns = [Math.max(0, start - week.start), Math.min(6, end - week.start)].map(index => root.plugin.shell.rtl ? 6 - index : index).sort();
                             root.spotted(columns[0] * root.cellWidth, week.y + root.plugin.s(4), (columns[1] - columns[0] + 1) * root.cellWidth);
                             root.main.create(start, 540, 600, true, end);
                             if (root.main.draft === null) root.from = root.to = -1;
@@ -152,7 +151,7 @@ Item {
                         y: root.plugin.s(3)
                         width: Math.max(height, number.implicitWidth + root.plugin.s(12))
                         height: root.plugin.s(23)
-                        radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(5))
+                        radius: Math.min(root.plugin.theme.borderRadius, root.plugin.s(5))
                         color: cell.isToday ? root.plugin.theme.mauve : (numberArea.containsMouse ? root.plugin.theme.surface2 : "transparent")
 
                         PluginText {
@@ -182,7 +181,7 @@ Item {
 
                     PluginText {
                         visible: root.plugin.setting("weekNumbers") && cell.index === 0
-                        x: Shell.I18n.rtl ? parent.width - width - root.plugin.s(7) : root.plugin.s(7)
+                        x: root.plugin.shell.rtl ? parent.width - width - root.plugin.s(7) : root.plugin.s(7)
                         y: root.plugin.s(8)
                         text: Dates.week(week.start + (7 - root.main.firstDay) % 7)
                         font.pixelSize: root.plugin.s(10)
@@ -197,10 +196,11 @@ Item {
                         y: root.numberHeight + week.limit * root.laneHeight
                         width: parent.width - root.plugin.s(6)
                         height: root.laneHeight - root.plugin.s(2)
-                        radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(6))
+                        radius: Math.min(root.plugin.theme.borderRadius, root.plugin.s(6))
                         color: moreArea.containsMouse ? root.plugin.theme.surface1 : "transparent"
 
                         Caption {
+                            plugin: root.plugin
                             anchors.fill: parent
                             anchors.leftMargin: root.plugin.s(6)
                             anchors.rightMargin: root.plugin.s(6)
@@ -237,7 +237,7 @@ Item {
                     event: modelData.event
                     plain: !event.band
                     opacity: root.target >= 0 && pressed ? 0.5 : 1
-                    x: (Shell.I18n.rtl ? 6 - modelData.last : modelData.first) * root.cellWidth + root.plugin.s(3)
+                    x: (root.plugin.shell.rtl ? 6 - modelData.last : modelData.first) * root.cellWidth + root.plugin.s(3)
                     y: root.numberHeight + modelData.lane * root.laneHeight
                     width: cells * root.cellWidth - root.plugin.s(6)
                     height: root.laneHeight - root.plugin.s(2)

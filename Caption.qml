@@ -1,10 +1,11 @@
 import QtQuick
-import qs as Shell
 import qs.sdk
 
 PluginText {
+    property var plugin: null
+
     textFormat: Text.PlainText
     elide: Text.ElideRight
-    horizontalAlignment: Shell.I18n.textAlignment
-    font.pixelSize: Math.round(Shell.Scaler.s(12))
+    horizontalAlignment: plugin.shell.textAlignment
+    font.pixelSize: Math.round(plugin.s(12))
 }

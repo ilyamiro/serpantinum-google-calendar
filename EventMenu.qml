@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import qs as Shell
 import qs.sdk
 
 PluginCard {
@@ -14,7 +13,7 @@ PluginCard {
 
     component Entry: PluginButton {
         Layout.fillWidth: true
-        contentAlignment: Shell.I18n.rtl ? Qt.AlignRight : Qt.AlignLeft
+        contentAlignment: root.plugin.shell.rtl ? Qt.AlignRight : Qt.AlignLeft
         accentColor: root.plugin.theme.base
     }
 
@@ -43,7 +42,7 @@ PluginCard {
             visible: root.main.canChange(root.event)
             columns: 6
             spacing: root.plugin.s(6)
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
 
             Repeater {
                 model: ["", "11", "4", "6", "5", "2", "10", "7", "9", "1", "3", "8"]

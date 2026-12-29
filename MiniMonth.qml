@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import qs as Shell
 import qs.sdk
 import "Dates.js" as Dates
 
@@ -14,6 +13,7 @@ ColumnLayout {
     property bool canStep: true
     property var marks: ({})
     readonly property var plugin: main.plugin
+    property color markColor: plugin.theme.surface1
     readonly property int first: Dates.weekStart(Dates.monthStart(month), main.firstDay)
 
     signal picked(int day)
@@ -23,10 +23,11 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        layoutDirection: Shell.I18n.layoutDirection
+        layoutDirection: root.plugin.shell.layoutDirection
         spacing: root.plugin.s(4)
 
         Caption {
+            plugin: root.plugin
             Layout.fillWidth: true
             Layout.leftMargin: root.plugin.s(6)
             Layout.rightMargin: root.plugin.s(6)
@@ -53,9 +54,9 @@ ColumnLayout {
 
                 size: root.plugin.s(26)
                 iconFontSize: root.plugin.s(15)
-                icon: (modelData < 0) !== Shell.I18n.rtl ? "󰅁" : "󰅂"
+                icon: (modelData < 0) !== root.plugin.shell.rtl ? "󰅁" : "󰅂"
                 bgOpacity: isHoveredOrHighlighted ? 1 : 0
-                accentColor: root.plugin.theme.surface1
+                accentColor: root.markColor
                 onClicked: root.month += modelData
             }
         }
@@ -68,7 +69,7 @@ ColumnLayout {
 
         Layout.fillWidth: true
         columns: 7
-        layoutDirection: Shell.I18n.layoutDirection
+        layoutDirection: root.plugin.shell.layoutDirection
 
         Repeater {
             model: 7
@@ -108,8 +109,8 @@ ColumnLayout {
                     anchors.centerIn: parent
                     width: Math.min(parent.width, parent.height) - root.plugin.s(1)
                     height: width
-                    radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(5))
-                    color: cell.isToday ? root.plugin.theme.mauve : (area.containsMouse || cell.chosen ? root.plugin.theme.surface1 : "transparent")
+                    radius: Math.min(root.plugin.theme.borderRadius, root.plugin.s(5))
+                    color: cell.isToday ? root.plugin.theme.mauve : (area.containsMouse || cell.chosen ? root.markColor : "transparent")
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
 

@@ -39,7 +39,7 @@ PanelWindow {
         right: true
     }
 
-    function s(val) { return Shell.Scaler.s(val); }
+    function s(val) { return root.plugin.s(val); }
 
     property bool isVisible: root.controller.isVisible
     property real targetX: root.controller.targetX
@@ -90,7 +90,7 @@ PanelWindow {
     readonly property real barHeight: s(Shell.SurfaceRegistry.barRawHeight)
 
     property real cornerRadius: {
-        let raw = Shell.ThemeBackend.borderRadius;
+        let raw = root.plugin.theme.borderRadius;
         let threshold = s(32);
         let maxLimit = s(44);
         if (raw <= threshold) {
@@ -172,7 +172,7 @@ PanelWindow {
         return Math.round(y);
     }
 
-    readonly property real barEndRadius: Math.min(isFill ? s(12) : Shell.ThemeBackend.borderRadius, barHeight / 2)
+    readonly property real barEndRadius: Math.min(isFill ? s(12) : root.plugin.theme.borderRadius, barHeight / 2)
 
     readonly property bool startOnBar: (isSideBar ? clampedY : clampedX) >= spanStart + barEndRadius - 1
     readonly property bool endOnBar: (isSideBar ? clampedY + menuHeight : clampedX + menuWidth) <= spanEnd - barEndRadius + 1
@@ -288,6 +288,7 @@ PanelWindow {
                 spacing: root.s(8)
 
                 Caption {
+                    plugin: root.plugin
                     Layout.fillWidth: true
                     text: Dates.longDay(root.main.today, root.main.locale)
                     font.bold: true
@@ -304,7 +305,7 @@ PanelWindow {
                         readonly property bool past: !modelData.band && modelData.end <= root.main.now
 
                         Layout.fillWidth: true
-                        layoutDirection: Shell.I18n.layoutDirection
+                        layoutDirection: root.plugin.shell.layoutDirection
                         spacing: root.s(8)
 
                         Rectangle {
@@ -316,12 +317,14 @@ PanelWindow {
                         }
 
                         Caption {
+                            plugin: root.plugin
                             Layout.fillWidth: true
                             text: root.main.title(row.modelData)
                             color: row.past ? root.plugin.theme.subtext0 : root.plugin.theme.text
                         }
 
                         Caption {
+                            plugin: root.plugin
                             text: root.later ? Dates.shortDay(row.modelData.first, root.main.locale) + ", " + Dates.time(row.modelData.start, root.main.locale, root.main.twelve) : (row.modelData.band || row.modelData.first < root.main.today ? root.plugin.t("all_day", "All day") : Dates.time(row.modelData.start, root.main.locale, root.main.twelve))
                             color: root.plugin.theme.subtext0
                         }
@@ -329,6 +332,7 @@ PanelWindow {
                 }
 
                 Caption {
+                    plugin: root.plugin
                     visible: root.events.length > 7 || (root.events.length === 0 && !root.later)
                     text: root.events.length > 7 ? root.plugin.t("more", "{n} more").replace("{n}", root.events.length - 7) : root.plugin.t("nothing", "Nothing planned")
                     color: root.plugin.theme.subtext0

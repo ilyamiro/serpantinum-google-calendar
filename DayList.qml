@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import qs as Shell
 import qs.reusables
 import qs.sdk
 import "Dates.js" as Dates

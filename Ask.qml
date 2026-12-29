@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import qs as Shell
 import qs.reusables
 import qs.sdk
 
@@ -33,6 +32,7 @@ PluginCard {
         spacing: root.plugin.s(8)
 
         Caption {
+            plugin: root.plugin
             Layout.fillWidth: true
             text: root.discarding ? root.plugin.t("discard_ask", "Discard what you typed?") : root.deleting ? root.plugin.t("delete_ask", "Delete this event?") : (root.series ? root.plugin.t("change_ask", "Which events should change?") : root.plugin.t("invite_ask", "Tell the guests?"))
             font.pixelSize: root.plugin.s(16)
@@ -41,6 +41,7 @@ PluginCard {
         }
 
         Caption {
+            plugin: root.plugin
             Layout.fillWidth: true
             Layout.bottomMargin: root.plugin.s(6)
             visible: root.question.event !== null

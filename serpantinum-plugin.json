@@ -13,7 +13,7 @@
   "icon": "󰸗",
   "i18n": "i18n",
   "permissions": ["exec", "network"],
-  "programs": ["python3"],
+  "programs": ["python3", { "name": "wl-copy", "optional": true }],
   "main": "Main.qml",
   "contributes": {
     "barModules": [

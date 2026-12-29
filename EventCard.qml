@@ -1,8 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import Quickshell
-import qs as Shell
 import qs.reusables
 import qs.sdk
 import "Dates.js" as Dates
@@ -22,7 +20,7 @@ PluginCard {
         property alias icon: sign.text
 
         Layout.fillWidth: true
-        layoutDirection: Shell.I18n.layoutDirection
+        layoutDirection: root.plugin.shell.layoutDirection
         spacing: root.plugin.s(12)
 
         PluginIcon {
@@ -57,10 +55,11 @@ PluginCard {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.margins: root.plugin.s(14)
-        layoutDirection: Shell.I18n.layoutDirection
+        layoutDirection: root.plugin.shell.layoutDirection
         spacing: root.plugin.s(6)
 
         Caption {
+            plugin: root.plugin
             Layout.fillWidth: true
             text: root.calendar.name
             font.pixelSize: root.plugin.s(11)
@@ -114,7 +113,7 @@ PluginCard {
 
             RowLayout {
                 Layout.fillWidth: true
-                layoutDirection: Shell.I18n.layoutDirection
+                layoutDirection: root.plugin.shell.layoutDirection
                 spacing: root.plugin.s(12)
 
                 Rectangle {
@@ -133,6 +132,7 @@ PluginCard {
                     spacing: root.plugin.s(3)
 
                     Caption {
+                        plugin: root.plugin
                         Layout.fillWidth: true
                         text: root.main.title(root.event)
                         font.pixelSize: root.plugin.s(18)
@@ -142,6 +142,7 @@ PluginCard {
                     }
 
                     Caption {
+                        plugin: root.plugin
                         Layout.fillWidth: true
                         text: Dates.range(root.event, root.main.locale, root.main.twelve)
                         wrapMode: Text.Wrap
@@ -149,6 +150,7 @@ PluginCard {
                     }
 
                     Caption {
+                        plugin: root.plugin
                         Layout.fillWidth: true
                         visible: root.event.series !== ""
                         text: root.plugin.t("repeats", "Repeats")
@@ -159,10 +161,10 @@ PluginCard {
 
             RowLayout {
                 Layout.fillWidth: true
-                Layout.leftMargin: Shell.I18n.rtl ? 0 : root.plugin.s(32)
-                Layout.rightMargin: Shell.I18n.rtl ? root.plugin.s(32) : 0
+                Layout.leftMargin: root.plugin.shell.rtl ? 0 : root.plugin.s(32)
+                Layout.rightMargin: root.plugin.shell.rtl ? root.plugin.s(32) : 0
                 visible: root.event.meet !== ""
-                layoutDirection: Shell.I18n.layoutDirection
+                layoutDirection: root.plugin.shell.layoutDirection
                 spacing: root.plugin.s(6)
 
                 PluginButton {
@@ -177,7 +179,7 @@ PluginCard {
                     icon: "󰆏"
                     accentColor: root.plugin.theme.surface0
                     onClicked: {
-                        Quickshell.execDetached(["wl-copy", "--", root.event.meet]);
+                        root.main.copy(root.event.meet);
                         root.main.say(root.plugin.t("copied", "Link copied"));
                     }
                 }
@@ -192,6 +194,7 @@ PluginCard {
                 icon: "󰍎"
 
                 Caption {
+                    plugin: root.plugin
                     Layout.fillWidth: true
                     text: root.event.place
                     wrapMode: Text.Wrap
@@ -218,6 +221,7 @@ PluginCard {
                     spacing: root.plugin.s(5)
 
                     Caption {
+                        plugin: root.plugin
                         Layout.fillWidth: true
                         text: [["accepted", root.plugin.t("yes", "Yes")], ["declined", root.plugin.t("no", "No")], ["tentative", root.plugin.t("maybe", "Maybe")], ["needsAction", root.plugin.t("no_answer", "No answer")]].map(kind => [kind[1], root.event.guests.filter(guest => guest.answer === kind[0]).length]).filter(kind => kind[1] > 0).map(kind => kind[0] + ": " + kind[1]).join(" · ")
                         color: root.plugin.theme.subtext0
@@ -237,10 +241,11 @@ PluginCard {
                             })[modelData.answer] || ["󰇘", root.plugin.theme.subtext0]
 
                             Layout.fillWidth: true
-                            layoutDirection: Shell.I18n.layoutDirection
+                            layoutDirection: root.plugin.shell.layoutDirection
                             spacing: root.plugin.s(8)
 
                             Caption {
+                                plugin: root.plugin
                                 Layout.fillWidth: true
                                 text: (guest.modelData.name || guest.modelData.email) + (guest.modelData.host ? " · " + root.plugin.t("organizer", "Organizer") : (guest.modelData.optional ? " · " + root.plugin.t("optional", "Optional") : ""))
                             }
@@ -254,6 +259,7 @@ PluginCard {
                     }
 
                     Caption {
+                        plugin: root.plugin
                         visible: root.event.moreGuests || root.event.guests.length > 50
                         text: root.plugin.t("more_guests", "Google shows the other guests")
                         color: root.plugin.theme.subtext0
@@ -266,6 +272,7 @@ PluginCard {
                 icon: "󰂚"
 
                 Caption {
+                    plugin: root.plugin
                     Layout.fillWidth: true
                     text: root.reminders.map(root.main.minuteText).join("\n")
                     wrapMode: Text.Wrap
@@ -283,7 +290,7 @@ PluginCard {
                     font.pixelSize: root.plugin.s(12)
                     linkColor: root.plugin.theme.mauve
                     wrapMode: Text.Wrap
-                    horizontalAlignment: Shell.I18n.textAlignment
+                    horizontalAlignment: root.plugin.shell.textAlignment
                     onLinkActivated: link => root.plugin.openUrl(link)
 
                     HoverHandler {
@@ -295,7 +302,7 @@ PluginCard {
             RowLayout {
                 Layout.fillWidth: true
                 visible: root.answer !== "" && root.main.canChange(root.event) && !root.event.host.self
-                layoutDirection: Shell.I18n.layoutDirection
+                layoutDirection: root.plugin.shell.layoutDirection
                 spacing: root.plugin.s(6)
 
                 Repeater {

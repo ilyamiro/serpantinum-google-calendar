@@ -1,5 +1,4 @@
 import QtQuick
-import qs as Shell
 import "Dates.js" as Dates
 
 Item {
@@ -21,6 +20,14 @@ Item {
     onFirstChanged: main.want(first, first + 41)
     Component.onCompleted: main.want(first, first + 41)
 
+    Connections {
+        target: root.main
+
+        function onPopupShownChanged() {
+            if (root.main.popupShown) root.main.want(root.first, root.first + 41);
+        }
+    }
+
     Repeater {
         model: 42
 
@@ -29,7 +36,7 @@ Item {
 
             required property int index
             readonly property int day: root.first + index
-            readonly property int column: Shell.I18n.rtl ? 6 - index % 7 : index % 7
+            readonly property int column: root.main.plugin.shell.rtl ? 6 - index % 7 : index % 7
             readonly property bool own: Dates.month(day) === root.month
 
             x: column * (root.cellWidth + root.gapX)

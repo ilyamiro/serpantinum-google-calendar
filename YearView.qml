@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import qs as Shell
 import "Dates.js" as Dates
 
 Flickable {
@@ -31,7 +30,7 @@ Flickable {
         columns: Math.max(2, Math.min(4, Math.floor(root.width / root.plugin.s(230))))
         columnSpacing: root.plugin.s(28)
         rowSpacing: Math.max(root.plugin.s(16), (root.height - root.plugin.s(32) - root.plugin.s(206) * 12 / columns) / (12 / columns - 1))
-        layoutDirection: Shell.I18n.layoutDirection
+        layoutDirection: root.plugin.shell.layoutDirection
 
         Repeater {
             model: 12

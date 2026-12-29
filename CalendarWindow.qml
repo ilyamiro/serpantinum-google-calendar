@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
-import qs as Shell
 import qs.reusables
 import qs.sdk
 import "Dates.js" as Dates
@@ -42,7 +41,11 @@ PluginWindow {
         if (helping) helping = false;
         else if (main.asking !== null) main.dismiss();
         else if (main.draft !== null) (quick.item || editor.item).children[0].leave();
-        else if (menuEvent !== null) menuEvent = null;
+        else if (search.hasFocus) {
+            search.text = "";
+            main.closeSearch();
+            search.releaseFocus();
+        } else if (menuEvent !== null) menuEvent = null;
         else if (main.opened !== null) main.opened = null;
         else if (listedDay >= 0) listedDay = -1;
         else if (main.query !== "") main.closeSearch();
@@ -123,6 +126,12 @@ PluginWindow {
             if (root.main.opened === null) root.anchorPoint = Qt.point(-1, -1);
         }
 
+        function onConnectedChanged() {
+            root.listedDay = -1;
+            root.menuEvent = null;
+            root.helping = false;
+        }
+
         function onDayChanged() {
             root.turn();
         }
@@ -136,7 +145,7 @@ PluginWindow {
         const direction = main.slide;
         main.slide = 0;
         turnAnim.stop();
-        sheet.shift = plugin.s(36) * direction * (Shell.I18n.rtl ? -1 : 1);
+        sheet.shift = plugin.s(36) * direction * (root.plugin.shell.rtl ? -1 : 1);
         sheet.opacity = direction === 0 ? 0.4 : 0;
         turnAnim.start();
     }
@@ -186,8 +195,8 @@ PluginWindow {
     Key { sequences: ["Y", "4"]; onActivated: root.main.setView("year") }
     Key { sequences: ["A", "5"]; onActivated: root.main.setView("schedule") }
     Key { sequence: "T"; onActivated: root.main.day = root.main.today }
-    Key { sequences: ["J", "N", Shell.I18n.rtl ? "Left" : "Right"]; onActivated: root.main.step(1) }
-    Key { sequences: ["K", "P", Shell.I18n.rtl ? "Right" : "Left"]; onActivated: root.main.step(-1) }
+    Key { sequences: ["J", "N", root.plugin.shell.rtl ? "Left" : "Right"]; onActivated: root.main.step(1) }
+    Key { sequences: ["K", "P", root.plugin.shell.rtl ? "Right" : "Left"]; onActivated: root.main.step(-1) }
     Key { sequence: "C"; onActivated: root.main.createNow() }
     Key { sequence: "R"; onActivated: root.main.refresh() }
     Key { sequence: "?"; onActivated: root.helping = true }
@@ -246,7 +255,7 @@ PluginWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.margins: root.plugin.s(16)
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.plugin.s(8)
 
             PluginIconButton {
@@ -264,17 +273,18 @@ PluginWindow {
 
             PluginIconButton {
                 visible: root.main.connected
-                icon: Shell.I18n.rtl ? "󰅂" : "󰅁"
+                icon: root.plugin.shell.rtl ? "󰅂" : "󰅁"
                 onClicked: root.main.step(-1)
             }
 
             PluginIconButton {
                 visible: root.main.connected
-                icon: Shell.I18n.rtl ? "󰅁" : "󰅂"
+                icon: root.plugin.shell.rtl ? "󰅁" : "󰅂"
                 onClicked: root.main.step(1)
             }
 
             Caption {
+                plugin: root.plugin
                 Layout.fillWidth: true
                 Layout.leftMargin: root.plugin.s(8)
                 Layout.rightMargin: root.plugin.s(8)
@@ -364,7 +374,7 @@ PluginWindow {
                 anchors.fill: parent
                 anchors.leftMargin: root.plugin.s(16)
                 anchors.rightMargin: root.plugin.s(8)
-                layoutDirection: Shell.I18n.layoutDirection
+                layoutDirection: root.plugin.shell.layoutDirection
                 spacing: root.plugin.s(8)
 
                 PluginIcon {
@@ -373,6 +383,7 @@ PluginWindow {
                 }
 
                 Caption {
+                    plugin: root.plugin
                     Layout.fillWidth: true
                     text: root.main.problemText + (root.main.updated > 0 ? ". " + root.plugin.t("updated", "Last updated: {time}").replace("{time}", (Dates.num(new Date(root.main.updated)) === root.main.today ? "" : Dates.shortDay(Dates.num(new Date(root.main.updated)), root.main.locale) + ", ") + Dates.time(root.main.updated, root.main.locale, root.main.twelve)) : "")
                 }
@@ -399,7 +410,7 @@ PluginWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.margins: root.plugin.s(16)
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.plugin.s(16)
 
             Loader {
@@ -697,17 +708,18 @@ PluginWindow {
             anchors.bottomMargin: root.plugin.s(28)
             width: Math.min(note.implicitWidth + (undo.visible ? undo.width + root.plugin.s(12) : 0) + root.plugin.s(32), panel.width - root.plugin.s(64))
             height: Math.max(note.height, root.plugin.s(20)) + root.plugin.s(24)
-            radius: Math.min(Shell.ThemeBackend.borderRadius, height / 2)
+            radius: Math.min(root.plugin.theme.borderRadius, height / 2)
             color: root.plugin.theme.surface2
             opacity: root.main.message !== "" ? 1 : 0
             visible: opacity > 0
             Behavior on opacity { NumberAnimation { duration: 200 } }
 
             Caption {
+                plugin: root.plugin
                 id: note
 
                 anchors.verticalCenter: parent.verticalCenter
-                x: root.plugin.s(16) + (undo.visible && Shell.I18n.rtl ? undo.width + root.plugin.s(12) : 0)
+                x: root.plugin.s(16) + (undo.visible && root.plugin.shell.rtl ? undo.width + root.plugin.s(12) : 0)
                 width: parent.width - root.plugin.s(32) - (undo.visible ? undo.width + root.plugin.s(12) : 0)
                 wrapMode: Text.Wrap
                 maximumLineCount: 3
@@ -718,7 +730,7 @@ PluginWindow {
                 id: undo
 
                 anchors.verticalCenter: parent.verticalCenter
-                x: Shell.I18n.rtl ? root.plugin.s(8) : parent.width - width - root.plugin.s(8)
+                x: root.plugin.shell.rtl ? root.plugin.s(8) : parent.width - width - root.plugin.s(8)
                 visible: root.main.undoing !== null
                 text: root.plugin.t("undo", "Undo")
                 accentColor: root.plugin.theme.mauve

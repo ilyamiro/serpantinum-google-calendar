@@ -1,8 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import Quickshell
-import qs as Shell
 import qs.reusables
 import qs.sdk
 
@@ -39,7 +37,7 @@ Flickable {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             anchors.margins: root.plugin.s(16)
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.plugin.s(14)
 
             Rectangle {
@@ -62,6 +60,7 @@ Flickable {
                 spacing: root.plugin.s(10)
 
                 Caption {
+                    plugin: root.plugin
                     id: words
 
                     Layout.fillWidth: true
@@ -74,7 +73,7 @@ Flickable {
                     id: row
 
                     Layout.fillWidth: true
-                    layoutDirection: Shell.I18n.layoutDirection
+                    layoutDirection: root.plugin.shell.layoutDirection
                     spacing: root.plugin.s(8)
                 }
             }
@@ -178,7 +177,7 @@ Flickable {
                     if (clientId.text.trim() !== "") root.main.setClient({ "id": clientId.text, "secret": secret.text }, done => { if (done) root.main.signIn(); });
                 }
 
-                icon: Shell.I18n.rtl ? "󰁍" : "󰁔"
+                icon: root.plugin.shell.rtl ? "󰁍" : "󰁔"
                 accentColor: root.plugin.theme.surface1
                 onClicked: use()
             }
@@ -187,7 +186,7 @@ Flickable {
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
             visible: root.known
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.plugin.s(8)
 
             LoaderIcon {
@@ -209,7 +208,7 @@ Flickable {
                 icon: "󰆏"
                 text: root.plugin.t("copy_link", "Copy link")
                 accentColor: root.plugin.theme.surface0
-                onClicked: Quickshell.execDetached(["wl-copy", "--", root.main.signInUrl])
+                onClicked: root.main.copy(root.main.signInUrl)
             }
 
             PluginButton {

@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import qs as Shell
 import qs.reusables
 import qs.sdk
 import "Dates.js" as Dates
@@ -84,7 +83,7 @@ ListView {
             anchors.rightMargin: root.plugin.s(16)
             anchors.topMargin: root.plugin.s(8)
             anchors.bottomMargin: root.plugin.s(8)
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.plugin.s(12)
 
             Item {
@@ -94,13 +93,13 @@ ListView {
 
                 RowLayout {
                     anchors.fill: parent
-                    layoutDirection: Shell.I18n.layoutDirection
+                    layoutDirection: root.plugin.shell.layoutDirection
                     spacing: root.plugin.s(10)
 
                     Rectangle {
                         implicitWidth: root.plugin.s(32)
                         implicitHeight: implicitWidth
-                        radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(5))
+                        radius: Math.min(root.plugin.theme.borderRadius, root.plugin.s(5))
                         color: group.isToday ? root.plugin.theme.mauve : (dayArea.containsMouse ? root.plugin.theme.surface1 : "transparent")
 
                         PluginText {
@@ -113,6 +112,7 @@ ListView {
                     }
 
                     Caption {
+                        plugin: root.plugin
                         Layout.fillWidth: true
                         text: Dates.monthName(Dates.month(group.modelData.day), root.main.locale, Locale.ShortFormat) + (root.isSearch ? " " + Dates.date(group.modelData.day).getFullYear() : "") + ", " + Dates.dayName(Dates.weekday(group.modelData.day), root.main.locale, Locale.ShortFormat)
                         color: group.isToday ? root.plugin.theme.mauve : root.plugin.theme.subtext0
@@ -150,7 +150,7 @@ ListView {
 
                         Layout.fillWidth: true
                         implicitHeight: root.plugin.s(32)
-                        radius: Math.min(Shell.ThemeBackend.borderRadius, height / 2)
+                        radius: Math.min(root.plugin.theme.borderRadius, height / 2)
                         color: area.containsMouse ? root.plugin.theme.surface1 : "transparent"
                         Behavior on color { ColorAnimation { duration: 150 } }
 
@@ -158,7 +158,7 @@ ListView {
                             anchors.fill: parent
                             anchors.leftMargin: root.plugin.s(12)
                             anchors.rightMargin: root.plugin.s(12)
-                            layoutDirection: Shell.I18n.layoutDirection
+                            layoutDirection: root.plugin.shell.layoutDirection
                             spacing: root.plugin.s(12)
 
                             Rectangle {
@@ -170,12 +170,14 @@ ListView {
                             }
 
                             Caption {
+                                plugin: root.plugin
                                 Layout.preferredWidth: root.plugin.s(140)
                                 text: row.modelData.band ? root.plugin.t("all_day", "All day") : Dates.time(row.modelData.start, root.main.locale, root.main.twelve) + " – " + Dates.time(row.modelData.end, root.main.locale, root.main.twelve)
                                 color: root.plugin.theme.subtext0
                             }
 
                             Caption {
+                                plugin: root.plugin
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 2
                                 text: root.main.title(row.modelData)
@@ -186,6 +188,7 @@ ListView {
                             }
 
                             Caption {
+                                plugin: root.plugin
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1
                                 text: row.modelData.place

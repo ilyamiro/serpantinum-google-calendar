@@ -1,5 +1,4 @@
 import QtQuick
-import qs as Shell
 import "Dates.js" as Dates
 
 Rectangle {
@@ -31,10 +30,10 @@ Rectangle {
     signal dragged(var mouse)
     signal dropped(bool moved)
 
-    radius: Math.min(Shell.ThemeBackend.borderRadius, plugin.s(6))
-    topLeftRadius: (Shell.I18n.rtl ? cutEnd : cutStart) ? 0 : radius
+    radius: Math.min(root.plugin.theme.borderRadius, plugin.s(6))
+    topLeftRadius: (root.plugin.shell.rtl ? cutEnd : cutStart) ? 0 : radius
     bottomLeftRadius: topLeftRadius
-    topRightRadius: (Shell.I18n.rtl ? cutStart : cutEnd) ? 0 : radius
+    topRightRadius: (root.plugin.shell.rtl ? cutStart : cutEnd) ? 0 : radius
     bottomRightRadius: topRightRadius
     color: area.containsMouse && !plain ? Qt.lighter(fill, 1.08) : fill
     clip: true
@@ -46,7 +45,7 @@ Rectangle {
         readonly property bool shown: root.plain || root.open
 
         visible: shown
-        x: Shell.I18n.rtl ? parent.width - width - anchorGap : anchorGap
+        x: root.plugin.shell.rtl ? parent.width - width - anchorGap : anchorGap
         readonly property real anchorGap: root.plugin.s(5)
         y: root.oneLine ? (parent.height - height) / 2 : root.plugin.s(5)
         width: root.plugin.s(root.plain ? 7 : 3)
@@ -58,11 +57,12 @@ Rectangle {
     Column {
         readonly property real inset: strip.shown ? strip.width + root.plugin.s(10) : root.plugin.s(7)
 
-        x: Shell.I18n.rtl ? root.plugin.s(5) : inset
+        x: root.plugin.shell.rtl ? root.plugin.s(5) : inset
         y: root.oneLine ? (parent.height - height) / 2 : root.plugin.s(4)
         width: Math.max(0, parent.width - inset - root.plugin.s(5))
 
         Caption {
+            plugin: root.plugin
             width: parent.width
             text: (root.plain && root.when !== "" ? root.when + "  " : "") + root.main.title(root.event) + (root.tall && root.oneLine ? ", " + root.when : "")
             font.pixelSize: root.plugin.s(root.tall && root.height < root.plugin.s(16) ? 9 : 11)
@@ -74,6 +74,7 @@ Rectangle {
         }
 
         Caption {
+            plugin: root.plugin
             width: parent.width
             visible: !root.oneLine
             text: root.when + " – " + Dates.time(root.event.end, root.main.locale, root.main.twelve)
@@ -82,6 +83,7 @@ Rectangle {
         }
 
         Caption {
+            plugin: root.plugin
             width: parent.width
             visible: !root.oneLine && root.event.place !== "" && root.height > root.plugin.s(62)
             text: root.event.place

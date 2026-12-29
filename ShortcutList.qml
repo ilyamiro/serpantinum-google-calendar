@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import qs as Shell
 import qs.sdk
 
 PluginCard {
@@ -36,6 +35,7 @@ PluginCard {
         spacing: root.plugin.s(14)
 
         Caption {
+            plugin: root.plugin
             Layout.fillWidth: true
             text: root.plugin.t("shortcuts", "Keyboard shortcuts")
             font.pixelSize: root.plugin.s(16)
@@ -47,7 +47,7 @@ PluginCard {
             columns: 2
             columnSpacing: root.plugin.s(20)
             rowSpacing: root.plugin.s(8)
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
 
             Repeater {
                 model: root.rows
@@ -59,13 +59,13 @@ PluginCard {
 
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    layoutDirection: Shell.I18n.layoutDirection
+                    layoutDirection: root.plugin.shell.layoutDirection
                     spacing: root.plugin.s(10)
 
                     Rectangle {
                         Layout.preferredWidth: root.plugin.s(42)
                         Layout.preferredHeight: root.plugin.s(28)
-                        radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(8))
+                        radius: Math.min(root.plugin.theme.borderRadius, root.plugin.s(8))
                         color: root.plugin.theme.surface1
 
                         PluginText {
@@ -77,6 +77,7 @@ PluginCard {
                     }
 
                     Caption {
+                        plugin: root.plugin
                         Layout.fillWidth: true
                         text: row.modelData[1]
                     }

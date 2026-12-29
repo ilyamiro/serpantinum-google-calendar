@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import qs as Shell
 import qs.reusables
 import qs.sdk
 import "Dates.js" as Dates
@@ -42,7 +41,7 @@ PluginCard {
         property alias icon: sign.text
 
         Layout.fillWidth: true
-        layoutDirection: Shell.I18n.layoutDirection
+        layoutDirection: root.plugin.shell.layoutDirection
         spacing: root.plugin.s(12)
 
         PluginIcon {
@@ -177,9 +176,10 @@ PluginCard {
                     columns: 2
                     columnSpacing: root.plugin.s(6)
                     rowSpacing: root.plugin.s(6)
-                    layoutDirection: Shell.I18n.layoutDirection
+                    layoutDirection: root.plugin.shell.layoutDirection
 
                     DateField {
+                        bounds: root.parent
                         Layout.preferredWidth: root.plugin.s(176)
                         main: root.main
                         day: root.day
@@ -201,6 +201,7 @@ PluginCard {
                     }
 
                     DateField {
+                        bounds: root.parent
                         Layout.preferredWidth: root.plugin.s(176)
                         main: root.main
                         day: root.endDay
@@ -223,6 +224,7 @@ PluginCard {
                 }
 
                 Caption {
+                    plugin: root.plugin
                     Layout.alignment: Qt.AlignTop
                     Layout.preferredHeight: root.plugin.s(32)
                     verticalAlignment: Text.AlignVCenter
@@ -245,7 +247,7 @@ PluginCard {
                 Flow {
                     Layout.fillWidth: true
                     spacing: root.plugin.s(6)
-                    layoutDirection: Shell.I18n.layoutDirection
+                    layoutDirection: root.plugin.shell.layoutDirection
 
                     PluginDropdown {
                         id: repeat
@@ -302,6 +304,7 @@ PluginCard {
                     }
 
                     DateField {
+                        bounds: root.parent
                         visible: root.plainRule && root.rule.until > 0
                         width: root.plugin.s(130)
                         main: root.main
@@ -357,7 +360,7 @@ PluginCard {
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: root.plugin.s(6)
-                    layoutDirection: Shell.I18n.layoutDirection
+                    layoutDirection: root.plugin.shell.layoutDirection
 
                     Repeater {
                         model: root.plainRule && root.rule.unit === 1 ? 7 : 0
@@ -410,7 +413,7 @@ PluginCard {
                 Flow {
                     Layout.fillWidth: true
                     spacing: root.plugin.s(8)
-                    layoutDirection: Shell.I18n.layoutDirection
+                    layoutDirection: root.plugin.shell.layoutDirection
 
                     Repeater {
                         model: ["", "11", "4", "6", "5", "2", "10", "7", "9", "1", "3", "8"]
@@ -484,7 +487,7 @@ PluginCard {
                         Layout.fillWidth: true
                         visible: root.guests.length > 0
                         spacing: root.plugin.s(6)
-                        layoutDirection: Shell.I18n.layoutDirection
+                        layoutDirection: root.plugin.shell.layoutDirection
 
                         Repeater {
                             model: root.guests
@@ -509,6 +512,7 @@ PluginCard {
                 icon: "󰍫"
 
                 Caption {
+                    plugin: root.plugin
                     Layout.fillWidth: true
                     text: root.plugin.t("meet", "Google Meet video call")
                 }
@@ -568,10 +572,11 @@ PluginCard {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.margins: root.plugin.s(20)
-        layoutDirection: Shell.I18n.layoutDirection
+        layoutDirection: root.plugin.shell.layoutDirection
         spacing: root.plugin.s(8)
 
         Caption {
+            plugin: root.plugin
             Layout.fillWidth: true
             text: root.upsideDown ? root.plugin.t("upside_down", "It ends before it starts") : ""
             color: root.plugin.theme.red

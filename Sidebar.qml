@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import qs as Shell
 import qs.reusables
 import qs.sdk
 import "Dates.js" as Dates
@@ -78,7 +77,7 @@ ColumnLayout {
 
             width: list.width
             height: root.plugin.s(32)
-            radius: Math.min(Shell.ThemeBackend.borderRadius, height / 2)
+            radius: Math.min(root.plugin.theme.borderRadius, height / 2)
             color: area.containsMouse || only.isHoveredOrHighlighted ? root.plugin.theme.surface0 : "transparent"
             Behavior on color { ColorAnimation { duration: 150 } }
 
@@ -98,7 +97,7 @@ ColumnLayout {
                 anchors.fill: parent
                 anchors.leftMargin: root.plugin.s(8)
                 anchors.rightMargin: root.plugin.s(4)
-                layoutDirection: Shell.I18n.layoutDirection
+                layoutDirection: root.plugin.shell.layoutDirection
                 spacing: root.plugin.s(10)
 
                 Checkbox {
@@ -117,6 +116,7 @@ ColumnLayout {
                 }
 
                 Caption {
+                    plugin: root.plugin
                     Layout.fillWidth: true
                     text: row.isGroup ? row.modelData.title : row.modelData.name
                     font.bold: row.isGroup
@@ -148,10 +148,11 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        layoutDirection: Shell.I18n.layoutDirection
+        layoutDirection: root.plugin.shell.layoutDirection
         spacing: root.plugin.s(8)
 
         Caption {
+            plugin: root.plugin
             Layout.fillWidth: true
             text: root.leaving ? root.plugin.t("sign_out_ask", "Sign out?") : root.main.me
             font.pixelSize: root.plugin.s(11)

@@ -20,8 +20,8 @@ PluginMain {
     readonly property bool ended: problem === "expired" || problem === "signed_out"
     readonly property bool watched: faces > 0 || windowShown || popupShown || (plugin !== null && plugin.setting("reminders"))
 
-    readonly property var locale: Qt.locale(Shell.I18n.qtLocaleName)
-    readonly property bool twelve: Shell.DateTime.is12Hour
+    readonly property var locale: Qt.locale(plugin ? plugin.shell.locale : "")
+    readonly property bool twelve: plugin !== null && plugin.shell.is12Hour
     readonly property int firstDay: ["monday", "sunday", "saturday"].indexOf(plugin ? plugin.setting("weekStart") : "monday") * 6 % 7
     readonly property double now: Shell.DateTime.minuteEpochMs
     readonly property int today: Dates.parseDay(Shell.DateTime.dateKey)
@@ -293,6 +293,15 @@ PluginMain {
     function want(from, to) {
         wanted = [Dates.month(from), Dates.month(to)];
         ensure();
+    }
+
+    function rethink() {
+        if (windowShown || popupShown) ensure();
+        else wanted = null;
+    }
+
+    function copy(text) {
+        if (allowed) Quickshell.execDetached(["wl-copy", "--", text]);
     }
 
     function isLoaded(from, to) {
@@ -711,8 +720,15 @@ PluginMain {
         if (watched && !loading && now - tried > (problem === "offline" ? 50000 : 290000)) refresh();
     }
     onTodayChanged: if (day === today - 1) day = today
-    onWindowShownChanged: if (windowShown) ensure()
-    onPopupShownChanged: if (popupShown) ensure()
+    onWindowShownChanged: rethink()
+    onPopupShownChanged: rethink()
+    onConnectedChanged: {
+        if (connected) return;
+        if (asking !== null) dismiss();
+        opened = null;
+        draft = null;
+        closeSearch();
+    }
 
     Shell.ScreenToggleController {
         id: dashboard

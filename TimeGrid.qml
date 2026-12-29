@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls
-import qs as Shell
 import qs.reusables
 import qs.sdk
 import "Dates.js" as Dates
@@ -36,11 +35,11 @@ Item {
     }
 
     function columnX(index) {
-        return Shell.I18n.rtl ? width - gutter - (index + 1) * columnWidth : gutter + index * columnWidth;
+        return root.plugin.shell.rtl ? width - gutter - (index + 1) * columnWidth : gutter + index * columnWidth;
     }
 
     function columnAt(x) {
-        const index = Math.floor((Shell.I18n.rtl ? width - gutter - x : x - gutter) / columnWidth);
+        const index = Math.floor((root.plugin.shell.rtl ? width - gutter - x : x - gutter) / columnWidth);
         return Math.max(0, Math.min(count - 1, index));
     }
 
@@ -86,7 +85,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: root.plugin.s(30)
                     height: width
-                    radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(5))
+                    radius: Math.min(root.plugin.theme.borderRadius, root.plugin.s(5))
                     color: head.isToday ? root.plugin.theme.mauve : (headArea.containsMouse ? root.plugin.theme.surface1 : "transparent")
 
                     PluginText {
@@ -143,17 +142,17 @@ Item {
                 readonly property int high: Math.max(bandArea.from, bandArea.to)
 
                 visible: bandArea.from >= 0
-                x: root.columnX(Shell.I18n.rtl ? high : low) + root.plugin.s(2)
+                x: root.columnX(root.plugin.shell.rtl ? high : low) + root.plugin.s(2)
                 y: root.plugin.s(1)
                 width: (high - low + 1) * root.columnWidth - root.plugin.s(4)
                 height: parent.height - root.plugin.s(4)
-                radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(6))
+                radius: Math.min(root.plugin.theme.borderRadius, root.plugin.s(6))
                 color: root.plugin.theme.surface1
             }
         }
 
         PluginText {
-            x: Shell.I18n.rtl ? parent.width - root.gutter : 0
+            x: root.plugin.shell.rtl ? parent.width - root.gutter : 0
             y: root.plugin.s(3)
             width: root.gutter
             visible: root.laneCount <= 3
@@ -164,7 +163,7 @@ Item {
         }
 
         PluginButton {
-            x: Shell.I18n.rtl ? parent.width - root.gutter + root.plugin.s(8) : root.plugin.s(8)
+            x: root.plugin.shell.rtl ? parent.width - root.gutter + root.plugin.s(8) : root.plugin.s(8)
             y: root.plugin.s(1)
             width: root.gutter - root.plugin.s(16)
             height: root.plugin.s(22)
@@ -188,7 +187,7 @@ Item {
                 main: root.main
                 event: modelData.event
                 visible: modelData.lane < root.laneLimit
-                x: root.columnX(Shell.I18n.rtl ? to : from) + root.plugin.s(2)
+                x: root.columnX(root.plugin.shell.rtl ? to : from) + root.plugin.s(2)
                 y: modelData.lane * root.laneHeight + root.plugin.s(1)
                 z: shift !== 0 ? 5 : 0
                 width: (to - from + 1) * root.columnWidth - root.plugin.s(4)
@@ -216,7 +215,7 @@ Item {
         id: sideways
 
         threshold: 600
-        onStepped: delta => root.main.step(Shell.I18n.rtl ? delta : -delta)
+        onStepped: delta => root.main.step(root.plugin.shell.rtl ? delta : -delta)
     }
 
     Rectangle {
@@ -263,17 +262,17 @@ Item {
                     width: sheet.width
 
                     Rectangle {
-                        x: Shell.I18n.rtl ? 0 : root.gutter
+                        x: root.plugin.shell.rtl ? 0 : root.gutter
                         width: parent.width - root.gutter
                         height: 1
                         color: root.main.line
                     }
 
                     PluginText {
-                        x: Shell.I18n.rtl ? parent.width - root.gutter : 0
+                        x: root.plugin.shell.rtl ? parent.width - root.gutter : 0
                         width: root.gutter
                         height: 1
-                        text: Dates.time(Dates.at(root.first, (parent.index + 1) * 60), root.main.locale, root.main.twelve)
+                        text: Dates.time(new Date(2024, 0, 1, parent.index + 1).getTime(), root.main.locale, root.main.twelve)
                         font.pixelSize: root.plugin.s(10)
                         color: root.plugin.theme.subtext0
                         horizontalAlignment: Text.AlignHCenter
@@ -351,7 +350,7 @@ Item {
 
                             required property var modelData
                             readonly property real slot: (column.width - root.plugin.s(8)) / modelData.columns
-                            readonly property int place: Shell.I18n.rtl ? modelData.columns - modelData.column - modelData.span : modelData.column
+                            readonly property int place: root.plugin.shell.rtl ? modelData.columns - modelData.column - modelData.span : modelData.column
                             property point start
 
                             main: root.main
@@ -418,10 +417,11 @@ Item {
                         y: visible ? root.fresh.from / 60 * root.hourHeight + 1 : 0
                         width: column.width - root.plugin.s(10)
                         height: visible ? (root.fresh.to - root.fresh.from) / 60 * root.hourHeight - 2 : 0
-                        radius: Math.min(Shell.ThemeBackend.borderRadius, root.plugin.s(6))
+                        radius: Math.min(root.plugin.theme.borderRadius, root.plugin.s(6))
                         color: root.plugin.theme.mauve
 
                         Caption {
+                            plugin: root.plugin
                             x: root.plugin.s(7)
                             y: root.plugin.s(4)
                             width: parent.width - root.plugin.s(14)
@@ -441,7 +441,7 @@ Item {
                         color: root.plugin.theme.red
 
                         Rectangle {
-                            x: Shell.I18n.rtl ? parent.width - width / 2 : -width / 2
+                            x: root.plugin.shell.rtl ? parent.width - width / 2 : -width / 2
                             anchors.verticalCenter: parent.verticalCenter
                             width: root.plugin.s(9)
                             height: width

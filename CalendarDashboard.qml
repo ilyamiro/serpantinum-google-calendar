@@ -27,12 +27,12 @@ ShellOverlayWindow {
 
     readonly property real animProgress: reveal.value
     readonly property string barStyle: SurfaceRegistry.barStyle
-    readonly property string barPosition: SurfaceRegistry.barPosition
+    readonly property string barPosition: main.plugin.shell.barPosition
     readonly property real barHeight: Math.round(s(SurfaceRegistry.barRawHeight))
     readonly property real barInset: SurfaceRegistry.barInset
     readonly property bool isSolid: SurfaceRegistry.isSolidBar || SurfaceRegistry.isFillBar
     readonly property bool isSideBar: SurfaceRegistry.isSideBar
-    readonly property real cornerRadius: Math.min(ThemeBackend.borderRadius || s(12), s(28))
+    readonly property real cornerRadius: Math.min(main.plugin.theme.borderRadius || s(12), s(28))
     readonly property real edgeOffset: (isBarEffectivelyHidden ? 0 : barInset) + (isSolid ? 0 : Math.round(s(10)))
     readonly property var barSpan: {
         void SurfaceRegistry.windowsRevision;
@@ -41,7 +41,7 @@ ShellOverlayWindow {
     readonly property bool hasBarSpan: barSpan.valid
     readonly property real spanStart: hasBarSpan ? (isSideBar ? barSpan.minY : barSpan.minX) : 0
     readonly property real spanEnd: hasBarSpan ? (isSideBar ? barSpan.maxY : barSpan.maxX) : (isSideBar ? height : width)
-    readonly property real barEndRadius: Math.min(barStyle === "fill" ? s(12) : ThemeBackend.borderRadius, barHeight / 2)
+    readonly property real barEndRadius: Math.min(barStyle === "fill" ? s(12) : main.plugin.theme.borderRadius, barHeight / 2)
     readonly property real panelLength: isSideBar ? panel.fullHeight : panel.fullWidth
     readonly property bool barSmaller: !isBarEffectivelyHidden && hasBarSpan && panelLength > spanEnd - spanStart
     readonly property real perpProgress: !barSmaller ? animProgress

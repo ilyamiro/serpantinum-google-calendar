@@ -50,7 +50,7 @@ Item {
             anchors.fill: parent
             anchors.leftMargin: root.popup.s(10)
             anchors.rightMargin: root.popup.s(10)
-            layoutDirection: Shell.I18n.layoutDirection
+            layoutDirection: root.plugin.shell.layoutDirection
             spacing: root.popup.s(8)
 
             Rectangle {
@@ -62,6 +62,7 @@ Item {
             }
 
             Caption {
+                plugin: root.plugin
                 Layout.fillWidth: true
                 text: root.event ? root.main.title(root.event) : root.plugin.t("nothing", "Nothing planned")
                 font.bold: root.event !== null
@@ -69,6 +70,7 @@ Item {
             }
 
             Caption {
+                plugin: root.plugin
                 Layout.maximumWidth: root.width * 0.55
                 text: root.when
                 font.pixelSize: root.popup.s(11)

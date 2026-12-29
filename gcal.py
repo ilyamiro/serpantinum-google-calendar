@@ -302,7 +302,6 @@ def slim(event, calendar):
         "locked": event.get("locked") is True,
         "minutes": None if reminders.get("useDefault", True) else sorted(
             int(one["minutes"]) for one in reminders.get("overrides", []) if one.get("method") == "popup" and isinstance(one.get("minutes"), int)),
-        "mails": any(one.get("method") == "email" for one in reminders.get("overrides", [])),
     }
 
 
@@ -461,7 +460,8 @@ def fill(fields, name, old=None):
     if "minutes" in fields:
         chosen = fields["minutes"]
         body["reminders"] = {"useDefault": True, "overrides": []} if chosen is None else {
-            "useDefault": False, "overrides": [{"method": "popup", "minutes": one} for one in chosen]}
+            "useDefault": False, "overrides": [{"method": "popup", "minutes": one} for one in chosen]
+            + [one for one in ((old or {}).get("reminders") or {}).get("overrides", []) if one.get("method") != "popup"]}
     if "guests" in fields:
         known = {str(one.get("email", "")).lower(): one for one in (old or {}).get("attendees", [])}
         wanted = [mail.lower() for mail in fields["guests"]]
@@ -579,7 +579,7 @@ def save(ask):
         master = api(calendar_path(calendar, event))
         body = series_change(master, ask["seen"], fields, (master.get("start") or {}).get("timeZone") or name)
     else:
-        body = fill(fields, name, api(calendar_path(calendar, event)) if "guests" in fields else None)
+        body = fill(fields, name, api(calendar_path(calendar, event)) if "guests" in fields or "minutes" in fields else None)
     patch(calendar, event, body, query)
     return {"id": ask["id"]}
 
