@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "serpantinum.google-calendar",
+  "name": "@name",
+  "version": "1.0.0",
+  "description": "@description",
+  "authors": ["ilyamiro"],
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ilyamiro/serpantinum-google-calendar",
+  "tags": ["calendar", "google calendar", "events", "agenda", "schedule", "reminders", "meetings"],
+  "api": 1,
+  "serpantinum": ">=2.8.3",
+  "icon": "󰸗",
+  "i18n": "i18n",
+  "permissions": ["exec", "network"],
+  "programs": ["python3"],
+  "main": "Main.qml",
+  "contributes": {
+    "barModules": [
+      { "id": "calendar", "name": "@name", "icon": "󰸗", "face": "BarCalendar.qml" }
+    ],
+    "windows": [
+      { "id": "calendar", "file": "CalendarWindow.qml" }
+    ],
+    "menuItems": [
+      { "id": "calendar", "name": "@name", "icon": "󰸗", "action": { "window": "calendar" } }
+    ],
+    "settings": [
+      {
+        "key": "barText",
+        "type": "select",
+        "label": "@set_bar",
+        "default": "event",
+        "options": [
+          { "value": "event", "label": "@bar_event" },
+          { "value": "time", "label": "@bar_time" },
+          { "value": "none", "label": "@bar_none" }
+        ]
+      },
+      {
+        "key": "weekStart",
+        "type": "select",
+        "label": "@set_week",
+        "default": "monday",
+        "options": [
+          { "value": "monday", "label": "@monday" },
+          { "value": "sunday", "label": "@sunday" },
+          { "value": "saturday", "label": "@saturday" }
+        ]
+      },
+      { "key": "weekNumbers", "type": "switch", "label": "@set_week_numbers", "default": false },
+      { "key": "replaceCalendar", "type": "switch", "label": "@set_replace", "description": "@set_replace_text", "default": true },
+      { "key": "reminders", "type": "switch", "label": "@set_reminders", "default": true }
+    ]
+  }
+}
