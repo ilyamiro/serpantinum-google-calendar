@@ -56,6 +56,7 @@ PluginCard {
         }
 
         footer: Caption {
+            plugin: root.plugin
             width: list.width
             height: visible ? root.plugin.s(28) : 0
             visible: list.count === 0

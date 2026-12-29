@@ -144,6 +144,9 @@ PluginWindow {
     function turn() {
         const direction = main.slide;
         main.slide = 0;
+        main.opened = null;
+        listedDay = -1;
+        menuEvent = null;
         turnAnim.stop();
         sheet.shift = plugin.s(36) * direction * (root.plugin.shell.rtl ? -1 : 1);
         sheet.opacity = direction === 0 ? 0.4 : 0;
