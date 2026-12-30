@@ -18,7 +18,7 @@ serpantinum plugin install serpantinum.google-calendar
 
 It needs Serpantinum 2.8.3 or newer and `python3`. The buttons that copy a link use `wl-copy`.
 
-Add **Google Calendar** to the bar and click it. The first time, the window shows how to connect: Google wants every app to have its own key, so you make a free one on Google's page, give it to the plugin and sign in in your browser. This takes about two minutes.
+Add **Google Calendar** to the bar and click it, or open it from the launcher. The first time, the window shows how to connect: Google wants every app to have its own key, so you make a free one on Google's page, give it to the plugin and sign in in your browser. This takes about two minutes.
 
 Press `?` in the window to see the keyboard shortcuts.
 

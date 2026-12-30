@@ -22,6 +22,9 @@
     "windows": [
       { "id": "calendar", "file": "CalendarWindow.qml" }
     ],
+    "launcher": [
+      { "id": "open", "name": "@name", "file": "LauncherEntry.qml", "global": true }
+    ],
     "menuItems": [
       { "id": "calendar", "name": "@name", "icon": "󰸗", "action": { "window": "calendar" } }
     ],
