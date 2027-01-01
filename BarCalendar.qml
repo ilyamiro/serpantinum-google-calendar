@@ -127,6 +127,7 @@ BarFace {
             anchors.verticalCenter: parent.verticalCenter
             text: "󰸗"
             font.pixelSize: root.s(15)
+            color: plugin.theme.accentColor(plugin.setting("barAccent", "text"))
         }
 
         PluginText {

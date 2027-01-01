@@ -28,6 +28,9 @@
     "menuItems": [
       { "id": "calendar", "name": "@name", "icon": "󰸗", "action": { "window": "calendar" } }
     ],
+    "settingsCards": [
+      { "id": "accent", "page": "bar-modules", "barModule": "calendar", "file": "AccentCard.qml" }
+    ],
     "settings": [
       {
         "key": "barText",
@@ -38,7 +41,8 @@
           { "value": "event", "label": "@bar_event" },
           { "value": "time", "label": "@bar_time" },
           { "value": "none", "label": "@bar_none" }
-        ]
+        ],
+        "barModule": "calendar"
       },
       {
         "key": "weekStart",
